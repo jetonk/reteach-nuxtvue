@@ -21,46 +21,47 @@ header {
 }
 
 .wrapper {
-  width: 100%;
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 nav {
-  display: inline-block;
-  vertical-align: top;
   background-color: #dbfbdb;
   padding: 10px;
-  height: 500px;
-  width: 20%;
+  flex-grow: 1;
+  flex-basis: calc((800px - 100%) * 999);
+  min-width: 0;
 }
 
 main {
-  display: inline-block;
-  vertical-align: top;
   background-color: #e2eafc;
   padding: 20px;
-  width: 80%;
-
+  flex-grow: 3;
+  flex-basis: calc((800px - 100%) * 999);
+  min-width: 0;
 }
 
 section {
-  display: inline-block;
-  vertical-align: top;
+  display: block;
   background-color: #c1d3fe;
   padding: 15px;
-  margin: 15px;
+  margin: 15px 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 article {
-  display: inline-block;
+  display: block;
   background-color: #e0ffff;
   padding: 10px;
-  width: 100%;
 }
 
 aside {
   background-color: #fffacd;
   padding: 20px;
+  flex-grow: 1;
+  flex-basis: calc((800px - 100%) * 999);
+  min-width: 0;
 }
 
 footer {
