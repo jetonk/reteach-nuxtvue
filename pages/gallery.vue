@@ -15,84 +15,56 @@
         <p>Posts: {{ userGallery.posts.length }}</p>
         <p>Comments: {{ userGallery.comments.length }}</p>
         <div class="gallery">
-          <template v-for="img in userGallery.photos" :key="img.id">
-            <img :src="img.picture" :alt="img.title" class="photo" />
+          <template v-for="img in userGallery.photos.slice(0, visibleCount[index] || INITIAL_PHOTOS)" :key="img.id">
+            <img :src="img.picture" :alt="img.title" class="photo" loading="lazy" />
           </template>
         </div>
+        <button
+          v-if="userGallery.photos.length > (visibleCount[index] || INITIAL_PHOTOS)"
+          @click="showMore(index, userGallery.photos.length)"
+        >
+          Show more ({{ userGallery.photos.length - (visibleCount[index] || INITIAL_PHOTOS) }} remaining)
+        </button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+const INITIAL_PHOTOS = 6;
+const LOAD_MORE_COUNT = 12;
+const visibleCount = ref({});
+
+function showMore(index, total) {
+  const current = visibleCount.value[index] || INITIAL_PHOTOS;
+  visibleCount.value[index] = Math.min(current + LOAD_MORE_COUNT, total);
+}
+
 const {
-  data: images,
+  data: gallery,
   pending,
   error,
 } = await useFetch('/api/gallery', { lazy: true });
 
-const users = ref([]);
-onMounted(async () => {
-  users.value = await fetch('https://jsonplaceholder.typicode.com/users').then(
-    (res) => res.json()
-  );
-
-  await loadUserStatistics();
-});
-
 const sortByUser = computed(() => {
-  if (!images.value || !users.value.length) {
-    return {};
-  }
+  if (!gallery.value) return {};
+  const { images, userStats } = gallery.value;
 
-  return images.value.reduce((acc, img) => {
-    const user = users.value.find((u) => u.id === img.userId);
-    if (!user) {
-      return acc;
-    }
+  return images.reduce((acc, img) => {
+    const stats = userStats[img.userId];
     if (!acc[img.userId]) {
       acc[img.userId] = {
         name: img.userName,
         photos: [],
-        albums: user.albums || [],
-        posts: user.posts || [],
-        comments: user.comments || [],
+        albums: stats?.albums || [],
+        posts: stats?.posts || [],
+        comments: stats?.comments || [],
       };
     }
     acc[img.userId].photos.push(img);
     return acc;
   }, {});
 });
-
-/**
- * Load specific user statistics
- */
-async function loadUserStatistics() {
-  for (const user of users.value) {
-    (user.albums = []), (user.posts = []), (user.comments = []);
-
-    // Fetch user Albums
-    await fetch(`https://jsonplaceholder.typicode.com/users/${user.id}/albums`)
-      .then((res) => res.json())
-      .then((albums) => user.albums.push(...albums));
-
-    // Fetch user Posts
-    await fetch(`https://jsonplaceholder.typicode.com/users/${user.id}/posts`)
-      .then((res) => res.json())
-      .then((posts) => user.posts.push(...posts));
-
-    // Fetch user Comments
-    await fetch(
-      `https://jsonplaceholder.typicode.com/users/${user.id}/comments`
-    )
-      .then((res) => res.json())
-      .then((comments) => user.comments.push(...comments));
-  }
-}
-
-if (error.value) {
-  console.error('Failed to load images:', error.value);
-}
 </script>
 
 <style scoped>
