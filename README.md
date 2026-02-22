@@ -76,6 +76,15 @@ Where would you start if you were to improve it? You can present a rough plan of
 - Search input has no `<label>` or `aria-label` , screen readers can't identify it
 - Nested interactive elements: `<a>` link inside `<summary>` creates conflicting click targets
 - Image alt text is not so correct (`"User avatar"` for a decorative illustration)
+- No `:focus-visible` styles found — with keyboard navigation you can't see where focus is
+- `<nav>` missing `aria-label="Main navigation"`
+- Multiple `<h1>` tags per page, should be one per page
+- Gallery loading/error states not announced (missing `aria-live`, `role="status"`)
+- Gallery images have empty alt text (`img.title` doesn't exist in the data)
+- No `aria-current="page"` on the active nav link
+- User list links wrap block content, should use `aria-label` for descriptive names
+
+**Where to start:** Add focus styles, label all form inputs, fix heading hierarchy, add ARIA live regions for dynamic content. Validate with Lighthouse and VoiceOver.
 
 ## Setup
 
