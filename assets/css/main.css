@@ -10,6 +10,7 @@ html {
 
 body {
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 header {
@@ -78,4 +79,9 @@ footer {
   background: white;
   opacity: 0.01;
   font-size: 0;
+}
+
+.user-avatar {
+  max-width: 100%;
+  height: auto;
 }
