@@ -73,6 +73,9 @@ Implement tests for the gallery and the todo list components
 
 What can you say regarding the actual accessibility of the website?
 Where would you start if you were to improve it? You can present a rough plan of action or a few code examples.
+- Search input has no `<label>` or `aria-label` , screen readers can't identify it
+- Nested interactive elements: `<a>` link inside `<summary>` creates conflicting click targets
+- Image alt text is not so correct (`"User avatar"` for a decorative illustration)
 
 ## Setup
 
@@ -108,6 +111,13 @@ yarn dev
 
 # bun
 bun run dev
+```
+
+Run the tests
+
+```bash
+# npm
+npm run test
 ```
 
 ## Initial views
